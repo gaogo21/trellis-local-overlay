@@ -1,0 +1,84 @@
+# Agent 协作通信记录
+
+> 本文件用于双 Agent 模式下的通信。Agent-Dev 和 Agent-Test 通过此文件协作。
+
+---
+
+## 任务信息
+
+- **任务名称**: {TASK_NAME}
+- **任务ID**: {TASK_ID}
+- **开始时间**: {START_TIME}
+- **当前轮次**: 0
+
+---
+
+## 当前状态
+
+- **Status**: `INIT`
+- **最后更新**: User @ {START_TIME}
+
+### 状态说明
+
+| 状态 | 含义 | 下一步 |
+|------|------|--------|
+| `INIT` | 初始化 | Agent-Dev 开始开发 |
+| `DEVELOPING` | 开发中 | Agent-Dev 继续开发 |
+| `TESTING` | 待测试 | Agent-Test 开始验收 |
+| `FIXING` | 修复中 | Agent-Dev 修复问题 |
+| `COMPLETE` | 完成 | 任务结束 |
+
+---
+
+## Agent 角色
+
+### Agent-Dev (开发)
+- **平台**: Cursor
+- **职责**: 实现功能、修复问题
+- **标记**: `---- Agent-Dev START ----` / `---- Agent-Dev END ----`
+
+### Agent-Test (测试)
+- **平台**: Codex
+- **职责**: 验收代码、发现问题
+- **标记**: `---- Agent-Test START ----` / `---- Agent-Test END ----`
+
+---
+
+## 通信规则
+
+### 消息格式
+
+```markdown
+### ---- {Agent-ID} START @ {timestamp} ----
+
+**操作**: {操作描述}
+
+**修改文件**:
+- `path/to/file1` - 说明
+- `path/to/file2` - 说明
+
+**说明**:
+{详细说明}
+
+**如何验证**:
+\```bash
+# 验证命令
+\```
+
+### ---- {Agent-ID} END ----
+
+**Status 更新**: {OLD_STATUS} → {NEW_STATUS}
+```
+
+### 工作流程
+
+1. Agent-Dev 完成开发 → 写入消息 → Status: `TESTING`
+2. Agent-Test 检测到 → 运行验收 → 写入结果
+3. 如果未通过 → Status: `FIXING` → Agent-Dev 修复
+4. 如果通过 → Status: `COMPLETE` → 任务完成
+
+---
+
+## 通信历史
+
+{Agent 消息将追加在下方}

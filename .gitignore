@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.vscode/
+.idea/
+
+# Backup directories (from install.sh)
+.trellis-overlay-backups/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.swp
+*~
